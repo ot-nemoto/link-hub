@@ -32,8 +32,7 @@ export async function getTagsWithCount(userId: string) {
  * `error` はクライアント起因（名前不正・未存在・権限）のみで、DB 障害などサーバー起因の失敗は throw する。
  */
 export type TagResult =
-  | { tag: { id: string; name: string }; conflict?: boolean }
-  | { error: string };
+  { tag: { id: string; name: string }; conflict?: boolean } | { error: string };
 
 export async function createTag(userId: string, name: string): Promise<TagResult> {
   const trimmed = name.trim();
